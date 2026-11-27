@@ -45,7 +45,7 @@ COMMIT_EVERY = 400  # photos per database commit
 # Vocabulary for keywords. Edit freely; delete the database rows (or the
 # file) afterwards if you want existing photos re-tagged.
 KEYWORDS = [
-    "landscape", "mountains", "forest", "trees", "lake", "river", "waterfall",
+    "abstract", "landscape", "mountains", "forest", "trees", "lake", "river", "waterfall",
     "sea", "beach", "coast", "sky", "clouds", "sunset", "sunrise", "night sky",
     "stars", "snow", "fog", "rain", "desert", "field", "meadow", "flowers",
     "garden", "park", "city", "street", "skyline", "building", "architecture",
@@ -184,8 +184,8 @@ def connect(args):
     con.execute("INSTALL quack")
     con.execute("LOAD quack")
     quote = lambda v: v.replace("'", "''")
-    con.execute(f"ATTACH '{quote(args.quack)}' AS photodb "
-                f"(TOKEN '{quote(token)}', DISABLE_SSL {'false' if args.ssl else 'true'})")
+    print(f"{token}")
+    con.execute(f"ATTACH 'quack:localhost' AS photodb (TOKEN '{token}')")
     return con, "photodb.photos"
 
 
@@ -249,7 +249,6 @@ def main():
     ap = argparse.ArgumentParser(description="Analyze JPG photos into a DuckDB database.")
     ap.add_argument("roots", nargs="*", default=DEFAULT_ROOTS, help="folders to scan recursively")
     ap.add_argument("--db", default=DEFAULT_DB, help=f"database file (default {DEFAULT_DB})")
-    ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument(
         "--batch-size",
         type=int,

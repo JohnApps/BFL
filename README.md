@@ -54,11 +54,13 @@ Inside DuckDB:
 INSTALL quack;
 LOAD quack;
 
-CALL quack_start_server(
-    host := '0.0.0.0',
-    port := 9494,
-    token := 'mytoken'
-);
+-- Bind on all interfaces, plain HTTP (no SSL), fixed token
+SELECT * FROM quack_serve(
+'quack:0.0.0.0:9494',
+allow_other_hostname := true,   -- required to bind 0.0.0.0
+disable_ssl := true,            -- plain HTTP, no certificates
+token := 'super_secret');       -- min 4 chars; keep identical on both nodes
+
 The host value 0.0.0.0 allows connections from any address on the local network.
 
 Verify Network Connectivity
