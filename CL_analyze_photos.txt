@@ -1,0 +1,39 @@
+create tkinter site with following attributes:
+1. left pane with search (ILIKE) for path, keywords and caption.
+   the pane consists of 
+	1. expansion of the path chosen
+	2. the search fields as defined in 1.
+2. bottom pane showing thumbnails of from path
+3. middle, large, pain showing photo clicked on in bottom pane
+4. the path to the folder shown in the top pane must be 
+   visible at the very top of the window
+5. environment:
+	1. Windows 11
+	2. Python 3.13.11
+	3. conda 26.1.1 (miniconda)
+	4. DuckDB v2.0.1 including Quack
+	5. photos and database are all on USB30 external drives
+
+The database DML:
+table photos in H:\bfl\photo_analysis.duckdb defined by DEFAULT_DB
+
+ path                   varchar   not null
+ root                   varchar           
+ file_name              varchar           
+ file_size              bigint            
+ file_mtime             timestamp         
+ width                  integer           
+ height                 integer           
+ megapixels             double            
+ sharpness              double            
+ brightness             double            
+ contrast               double            
+ shadows_clipped_pct    double            
+ highlights_clipped_pct double            
+ caption                varchar           
+ keywords               varchar[]         
+ keyword_scores         double[]          
+ caption_model          varchar           
+ keyword_model          varchar           
+ analyzed_at            timestamp         
+ error                  varchar
